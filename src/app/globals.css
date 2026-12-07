@@ -184,6 +184,20 @@
   box-shadow: 0 0 0 var(--ink);
 }
 
+/* Герой-портрет (lg+): стык с рамкой экрана справа/снизу,
+   растушёвана только левая грань — силуэт растворяется в бумагу.
+   Маска в координатах битмапа (контейнер ровно 3:4), поэтому
+   растушёвка одинакова при любом размере экрана.
+   Тень смещена влево-вниз (свет сверху-справа): даёт объём на бумаге
+   и не заплывает на нижний стык с лентой. */
+.hero-shadow {
+  filter: drop-shadow(-8px 16px 20px rgba(10, 10, 10, 0.18));
+}
+.hero-feather-left {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.55) 6%, #000 16%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.55) 6%, #000 16%);
+}
+
 /* Типографика */
 .font-display {
   font-family: var(--font-display), Impact, sans-serif;

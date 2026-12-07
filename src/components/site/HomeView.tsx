@@ -35,30 +35,29 @@ export default function HomeView({ onOpenProject }: { onOpenProject: (p: Project
     <main>
       {/* ============================== 01 / HERO ============================== */}
       {/*
-        Портрет интегрирован естественно, «как фон»:
-        до lg — фотополоса сверху (лицо+грудь, растворяется в бумагу к низу),
-        типографика идёт ПОД ней в потоке → пересечения невозможны;
-        lg+ — портрет прижат к правому нижнему углу, текст слева на бумаге.
+        Портрет интегрирован «постерным стыком» (xl+):
+        контейнер ровно 3:4 = пропорции битмапа, прижат к правому нижнему углу —
+        справа стык с рамкой экрана, снизу стык с красной marquee-лентой
+        (её верхняя граница режет портрет по линии, как в постере).
+        Растушёвана ТОЛЬКО левая грань — силуэт растворяется в бумагу.
+        До xl — фотополоса сверху, типографика идёт ПОД ней в потоке
+        (на 1024–1279 мега-заголовок наезжал на лицо — там стрип-лейаут).
       */}
-      <section className="relative flex min-h-[88vh] flex-col overflow-hidden lg:min-h-[calc(100vh-72px)] lg:justify-center">
-        {/* Фоновый портрет (lg+): прижат к правому нижнему углу */}
-        <div className="absolute inset-0 hidden lg:block" aria-hidden="true">
+      <section className="relative flex min-h-[88vh] flex-col overflow-hidden xl:min-h-[calc(100vh-72px)] xl:justify-center">
+        {/* Фоновый портрет (xl+): жёсткий стык с рамкой справа/снизу */}
+        <div className="absolute bottom-0 right-0 top-0 hidden aspect-[3/4] xl:block" aria-hidden="true">
           <Image
             src="/assets/hero-raphael.webp"
             alt=""
             fill
             priority
-            sizes="38vw"
-            className="object-contain object-right object-bottom"
+            sizes="43vw"
+            className="hero-feather-left hero-shadow object-cover"
           />
-          {/* Бумажная растяжка слева → право: фото растворяется в бумагу */}
-          <div className="absolute inset-y-0 left-0 w-[64%] bg-gradient-to-r from-paper via-paper to-transparent" />
-          {/* Нижняя мягкая растяжка для стыка с marquee */}
-          <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-paper to-transparent" />
         </div>
 
-        {/* Фотополоса (до lg): лицо+грудь сверху, к низу растворяется в бумагу */}
-        <div className="relative h-[44vh] min-h-[300px] w-full overflow-hidden lg:hidden" aria-hidden="true">
+        {/* Фотополоса (до xl): лицо+грудь сверху, к низу растворяется в бумагу */}
+        <div className="relative h-[44vh] min-h-[300px] w-full overflow-hidden xl:hidden" aria-hidden="true">
           <Image
             src="/assets/hero-raphael.webp"
             alt=""
@@ -70,22 +69,22 @@ export default function HomeView({ onOpenProject }: { onOpenProject: (p: Project
           <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-paper via-paper/70 to-transparent" />
         </div>
 
-        {/* Декор: звезда-вертушка только на lg+ (не на лице на узких экранах) */}
-        <Crosshair className="absolute left-5 top-6 hidden text-ink/50 lg:block" size={30} />
-        <Sparkle className="spin-slow absolute right-[38%] top-[12%] hidden text-rex-red lg:block" size={34} />
+        {/* Декор: звезда-вертушка только на xl+ (не на лице на узких экранах) */}
+        <Crosshair className="absolute left-5 top-6 hidden text-ink/50 xl:block" size={30} />
+        <Sparkle className="spin-slow absolute right-[38%] top-[12%] hidden text-rex-red xl:block" size={34} />
         <Sparkle className="float-slow absolute bottom-[16%] right-[6%] text-ink/60" size={22} />
 
-        <div className="container-rex relative z-10 grow pb-14 pt-3 lg:grow-0 lg:pb-0 lg:pt-0">
+        <div className="container-rex relative z-10 grow pb-14 pt-3 xl:grow-0 xl:pb-0 xl:pt-0">
           <p className="mono-label mb-5 text-ink/70">
             Графический <span className="text-rex-red">/</span> Веб <span className="text-rex-red">/</span> Печат{' '}
             <span className="text-rex-red">/</span> UI/UX <span className="text-rex-red">/</span> Анимация
           </p>
 
             <h1 className="font-display font-bold uppercase leading-[0.88] tracking-tight">
-              <span className="block text-[17.5vw] sm:text-[13vw] lg:text-[10.5rem]">Рафаэль</span>
-              <span className="relative block w-fit text-[17.5vw] text-outline sm:text-[13vw] lg:text-[10.5rem]">
+              <span className="block text-[17.5vw] sm:text-[13vw] xl:text-[10.5rem]">Рафаэль</span>
+              <span className="relative block w-fit text-[17.5vw] text-outline sm:text-[13vw] xl:text-[10.5rem]">
                 Апарян
-                <Sparkle className="absolute -right-10 top-2 hidden h-auto w-8 text-rex-red sm:block sm:w-12 lg:w-14" />
+                <Sparkle className="absolute -right-10 top-2 hidden h-auto w-8 text-rex-red sm:block sm:w-12 xl:w-14" />
               </span>
             </h1>
 
