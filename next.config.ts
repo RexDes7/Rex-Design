@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
   reactStrictMode: false,
+  // Индикатор dev-тулзов (кнопка «N» в углу) мешает проверке вёрстки
+  devIndicators: false,
   images: {
     unoptimized: true,
     remotePatterns: [

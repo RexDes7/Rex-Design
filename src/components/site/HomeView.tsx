@@ -34,72 +34,74 @@ export default function HomeView({ onOpenProject }: { onOpenProject: (p: Project
   return (
     <main>
       {/* ============================== 01 / HERO ============================== */}
-      <section className="relative flex min-h-[88vh] flex-col justify-end overflow-hidden pb-14 sm:min-h-[calc(100vh-72px)] sm:justify-center sm:pb-0">
-        {/* Гранж-портрет (референс 1) как фон шапки */}
-        <div className="absolute inset-0" aria-hidden="true">
-          <Image
-            src="/assets/hero-portrait.webp"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-[66%_center]"
-          />
-          {/* Бумажная растяжка слева → право (десктоп) */}
-          <div className="absolute inset-y-0 left-0 hidden w-[64%] bg-gradient-to-r from-paper via-paper to-transparent sm:block" />
-          {/* Бумажная растяжка снизу-вверх (мобайл) */}
-          <div className="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-paper via-paper/92 to-transparent sm:hidden" />
-          {/* Нижняя мягкая растяжка для стыка с marquee */}
-          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-paper to-transparent sm:h-36" />
-        </div>
-
+      {/*
+        Портрет — вырез с прозрачным фоном (коллаж): на мобайле отдельным блоком
+        над типографикой, на десктопе — справа ПОВЕРХ заголовка.
+        Текст всегда лежит на чистой «бумаге» → гарнитура не сливается с фоном.
+      */}
+      <section className="relative flex min-h-[88vh] flex-col justify-center overflow-hidden sm:min-h-[66vh] lg:min-h-[calc(100vh-72px)]">
         {/* Декор */}
         <Crosshair className="absolute left-5 top-6 hidden text-ink/50 lg:block" size={30} />
-        <Sparkle className="spin-slow absolute right-[38%] top-[12%] hidden text-rex-red md:block" size={34} />
-        <Sparkle className="float-slow absolute bottom-[16%] right-[6%] text-ink/60" size={22} />
+        <Sparkle className="spin-slow absolute right-[34%] top-[7%] z-30 hidden text-rex-red md:block" size={34} />
+        <Sparkle className="float-slow absolute bottom-[8%] left-[2%] hidden text-ink/60 sm:block" size={22} />
 
-        {/* Вертикальные подписи справа (референс 2) */}
-        <div className="absolute right-6 top-1/2 hidden -translate-y-1/2 flex-col items-end gap-4 lg:flex" aria-hidden="true">
-          <span className="font-mono text-[11px] tracking-[0.3em] text-ink/45 [writing-mode:vertical-rl]">
-            ИДЕИ / ФОРМЫ / СМЫСЛЫ
+        {/* Портрет-вырез: мобайл — блок сверху; sm+ — абсолют справа во всю высоту */}
+        <div
+          className="pointer-events-none relative z-20 ml-auto mt-4 w-[58vw] max-w-[360px] sm:absolute sm:inset-y-0 sm:right-0 sm:m-0 sm:w-[40vw] sm:max-w-none lg:w-[38vw]"
+          style={{ aspectRatio: '1086 / 1448' }}
+        >
+          {/* Стикер-ярлык (мобайл) */}
+          <span
+            className="absolute -left-3 top-3 z-30 -rotate-3 border-2 border-ink bg-paper px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-ink sm:hidden"
+            aria-hidden="true"
+          >
+            Rex / '26
           </span>
-          <span className="border-l-2 border-rex-red pl-2 font-display text-2xl font-semibold text-ink/30 [writing-mode:vertical-rl]">
-            /26
-          </span>
+          <Sparkle className="spin-slow absolute -right-1 top-0 z-30 text-rex-red" size={26} />
+          <Image
+            src="/assets/hero-raphael.webp"
+            alt="Рафаэль Апарян — графический и веб-дизайнер"
+            fill
+            priority
+            sizes="(min-width: 640px) 40vw, 58vw"
+            className="object-contain object-right object-bottom"
+          />
         </div>
 
-        <div className="container-rex relative z-10">
-          <p className="mono-label mb-5 text-ink/70">
-            Графический <span className="text-rex-red">/</span> Веб <span className="text-rex-red">/</span> Печат{' '}
-            <span className="text-rex-red">/</span> UI/UX <span className="text-rex-red">/</span> Анимация
-          </p>
+        <div className="container-rex relative z-10 pb-12 pt-6 sm:pb-10 sm:pt-6">
+          <div className="sm:max-w-[58%] lg:max-w-[64%]">
+            <p className="mono-label mb-5 text-ink/70">
+              Графический <span className="text-rex-red">/</span> Веб <span className="text-rex-red">/</span> Печат{' '}
+              <span className="text-rex-red">/</span> UI/UX <span className="text-rex-red">/</span> Анимация
+            </p>
 
-          <h1 className="font-display font-bold uppercase leading-[0.88] tracking-tight">
-            <span className="block text-[17.5vw] sm:text-[13vw] lg:text-[10.5rem]">Рафаэль</span>
-            <span className="relative block w-fit text-[17.5vw] text-outline sm:text-[13vw] lg:text-[10.5rem]">
-              Апарян
-              <Sparkle className="absolute -right-10 top-2 hidden h-auto w-8 text-rex-red sm:block sm:w-12 lg:w-14" />
-            </span>
-          </h1>
+            <h1 className="font-display font-bold uppercase leading-[0.88] tracking-tight">
+              <span className="block text-[17.5vw] sm:text-[13vw] lg:text-[10.5rem]">Рафаэль</span>
+              <span className="relative block w-fit text-[17.5vw] text-outline sm:text-[13vw] lg:text-[10.5rem]">
+                Апарян
+                <Sparkle className="absolute -right-10 top-2 hidden h-auto w-8 text-rex-red sm:block sm:w-12 lg:w-14" />
+              </span>
+            </h1>
 
-          <p className="mt-7 max-w-md text-base leading-relaxed text-ink/85 sm:text-lg">
-            Дизайнер, который превращает идеи в визуальные решения.
-            <span className="mt-1 block text-sm text-ink/60 sm:text-[15px]">
-              Портфолио · 2020—2026
-            </span>
-          </p>
+            <p className="mt-7 max-w-md text-base leading-relaxed text-ink/85 sm:text-lg">
+              Дизайнер, который превращает идеи в визуальные решения.
+              <span className="mt-1 block text-sm text-ink/60 sm:text-[15px]">
+                Портфолио · 2020—2026
+              </span>
+            </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <a
-              href="#/cases"
-              className="btn-rex"
-              onClick={() => window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })}
-            >
-              Перейти в портфолио <ArrowRight className="h-4 w-4" />
-            </a>
-            <a href="#/about" className="link-arrow">
-              Обо мне <ArrowUpRight className="h-4 w-4" />
-            </a>
+            <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <a
+                href="#/cases"
+                className="btn-rex"
+                onClick={() => window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })}
+              >
+                Перейти в портфолио <ArrowRight className="h-4 w-4" />
+              </a>
+              <a href="#/about" className="link-arrow">
+                Обо мне <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
           </div>
         </div>
       </section>
