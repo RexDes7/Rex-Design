@@ -35,45 +35,51 @@ export default function HomeView({ onOpenProject }: { onOpenProject: (p: Project
     <main>
       {/* ============================== 01 / HERO ============================== */}
       {/*
-        Портрет — вырез с прозрачным фоном (коллаж): на мобайле отдельным блоком
-        над типографикой, на десктопе — справа ПОВЕРХ заголовка.
-        Текст всегда лежит на чистой «бумаге» → гарнитура не сливается с фоном.
+        Портрет интегрирован естественно, «как фон»:
+        до lg — фотополоса сверху (лицо+грудь, растворяется в бумагу к низу),
+        типографика идёт ПОД ней в потоке → пересечения невозможны;
+        lg+ — портрет прижат к правому нижнему углу, текст слева на бумаге.
       */}
-      <section className="relative flex min-h-[88vh] flex-col justify-center overflow-hidden sm:min-h-[66vh] lg:min-h-[calc(100vh-72px)]">
-        {/* Декор */}
-        <Crosshair className="absolute left-5 top-6 hidden text-ink/50 lg:block" size={30} />
-        <Sparkle className="spin-slow absolute right-[34%] top-[7%] z-30 hidden text-rex-red md:block" size={34} />
-        <Sparkle className="float-slow absolute bottom-[8%] left-[2%] hidden text-ink/60 sm:block" size={22} />
-
-        {/* Портрет-вырез: мобайл — блок сверху; sm+ — абсолют справа во всю высоту */}
-        <div
-          className="pointer-events-none relative z-20 ml-auto mt-4 w-[58vw] max-w-[360px] sm:absolute sm:inset-y-0 sm:right-0 sm:m-0 sm:w-[40vw] sm:max-w-none lg:w-[38vw]"
-          style={{ aspectRatio: '1086 / 1448' }}
-        >
-          {/* Стикер-ярлык (мобайл) */}
-          <span
-            className="absolute -left-3 top-3 z-30 -rotate-3 border-2 border-ink bg-paper px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-ink sm:hidden"
-            aria-hidden="true"
-          >
-            Rex / '26
-          </span>
-          <Sparkle className="spin-slow absolute -right-1 top-0 z-30 text-rex-red" size={26} />
+      <section className="relative flex min-h-[88vh] flex-col overflow-hidden lg:min-h-[calc(100vh-72px)] lg:justify-center">
+        {/* Фоновый портрет (lg+): прижат к правому нижнему углу */}
+        <div className="absolute inset-0 hidden lg:block" aria-hidden="true">
           <Image
             src="/assets/hero-raphael.webp"
-            alt="Рафаэль Апарян — графический и веб-дизайнер"
+            alt=""
             fill
             priority
-            sizes="(min-width: 640px) 40vw, 58vw"
+            sizes="38vw"
             className="object-contain object-right object-bottom"
           />
+          {/* Бумажная растяжка слева → право: фото растворяется в бумагу */}
+          <div className="absolute inset-y-0 left-0 w-[64%] bg-gradient-to-r from-paper via-paper to-transparent" />
+          {/* Нижняя мягкая растяжка для стыка с marquee */}
+          <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-paper to-transparent" />
         </div>
 
-        <div className="container-rex relative z-10 pb-12 pt-6 sm:pb-10 sm:pt-6">
-          <div className="sm:max-w-[58%] lg:max-w-[64%]">
-            <p className="mono-label mb-5 text-ink/70">
-              Графический <span className="text-rex-red">/</span> Веб <span className="text-rex-red">/</span> Печат{' '}
-              <span className="text-rex-red">/</span> UI/UX <span className="text-rex-red">/</span> Анимация
-            </p>
+        {/* Фотополоса (до lg): лицо+грудь сверху, к низу растворяется в бумагу */}
+        <div className="relative h-[44vh] min-h-[300px] w-full overflow-hidden lg:hidden" aria-hidden="true">
+          <Image
+            src="/assets/hero-raphael.webp"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[50%_10%]"
+          />
+          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-paper via-paper/70 to-transparent" />
+        </div>
+
+        {/* Декор: звезда-вертушка только на lg+ (не на лице на узких экранах) */}
+        <Crosshair className="absolute left-5 top-6 hidden text-ink/50 lg:block" size={30} />
+        <Sparkle className="spin-slow absolute right-[38%] top-[12%] hidden text-rex-red lg:block" size={34} />
+        <Sparkle className="float-slow absolute bottom-[16%] right-[6%] text-ink/60" size={22} />
+
+        <div className="container-rex relative z-10 grow pb-14 pt-3 lg:grow-0 lg:pb-0 lg:pt-0">
+          <p className="mono-label mb-5 text-ink/70">
+            Графический <span className="text-rex-red">/</span> Веб <span className="text-rex-red">/</span> Печат{' '}
+            <span className="text-rex-red">/</span> UI/UX <span className="text-rex-red">/</span> Анимация
+          </p>
 
             <h1 className="font-display font-bold uppercase leading-[0.88] tracking-tight">
               <span className="block text-[17.5vw] sm:text-[13vw] lg:text-[10.5rem]">Рафаэль</span>
@@ -102,7 +108,6 @@ export default function HomeView({ onOpenProject }: { onOpenProject: (p: Project
                 Обо мне <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
-          </div>
         </div>
       </section>
 
